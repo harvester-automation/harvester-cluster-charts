@@ -1,0 +1,33 @@
+cluster:
+  name: rke2-cluster
+  labels: {}
+  annotations: {}
+
+cloudCredentialSecretName: ""
+cloudprovider: "harvester"
+kubernetesVersion: "v1.32.3+rke2r1"
+
+localClusterAuthEndpoint:
+  enabled: false
+
+monitoring:
+  enabled: false
+nodepools:
+- etcd: true
+  controlplane: true
+  worker: true
+  labels: {}
+  taints: {}
+  quantity: 1
+  paused: false
+  displayName: "Pool 1"
+  name: rke2-nodepool-1
+  diskSize: 40
+  diskBus: virtio
+  cpuCount: 4
+  memorySize: 8
+  networkName: default/network-name-1
+  imageName: default/image-rand
+  vmNamespace: default
+  sshUser: ubuntu
+  # userData and networkData can be added for cloud-init configuration

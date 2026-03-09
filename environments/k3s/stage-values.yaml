@@ -1,0 +1,57 @@
+cluster:
+  name: k3s-stage
+  labels:
+    environment: stage
+  annotations: {}
+
+cloudCredentialSecretName: "cc-harvester-stage"
+
+cloudprovider: harvester
+
+kubernetesVersion: "v1.32.3+k3s1"
+
+localClusterAuthEndpoint:
+  enabled: false
+
+monitoring:
+  enabled: false
+
+nodepools:
+- name: k3s-stage-server
+  etcd: true
+  controlplane: true
+  worker: false
+  quantity: 1
+  paused: false
+  displayName: "Stage Server"
+  labels: {}
+  taints: {}
+
+  diskSize: 40
+  diskBus: virtio
+  cpuCount: 2
+  memorySize: 4
+  networkName: default/vlan-200
+  imageName: default/ubuntu-22-04
+  vmNamespace: default
+  sshUser: ubuntu
+
+- name: k3s-stage-agent
+  etcd: false
+  controlplane: false
+  worker: true
+  quantity: 2
+  paused: false
+  displayName: "Stage Agent"
+  labels:
+    node-role: worker
+  taints: {}
+
+  diskSize: 60
+  diskBus: virtio
+  cpuCount: 2
+  memorySize: 8
+  networkName: default/vlan-200
+  imageName: default/ubuntu-22-04
+  vmNamespace: default
+  sshUser: ubuntu

@@ -1,0 +1,62 @@
+cluster:
+  name: rke2-dev
+  labels:
+    environment: dev
+  annotations: {}
+
+# Cloud Credential Secret (format: "namespace:secret-name" or "secret-name")
+# Check: kubectl get secrets -n cattle-global-data | grep harvester
+cloudCredentialSecretName: "cattle-global-data:cc-58rvh"
+cloudprovider: harvester
+kubernetesVersion: "v1.34.3+rke2r1"
+
+localClusterAuthEndpoint:
+  enabled: false
+
+monitoring:
+  enabled: false
+
+nodepools:
+- name: rke2-dev-pool
+  etcd: true
+  controlplane: true
+  worker: true
+  quantity: 1
+  paused: false
+  displayName: "Dev Pool"
+  labels: {}
+  taints: {}
+
+  diskSize: 80
+  diskBus: virtio
+  cpuCount: 4
+  memorySize: 8
+  networkName: vm-ns/service-vm-vlan
+  # Use Harvester resource name (not display name)
+  imageName: vm-ns/image-tth9v
+  vmNamespace: vm-ns
+  sshUser: ubuntu
+  userData: |
+    #cloud-config
+    password: intern123456
+    chpasswd:
+      expire: false
+    ssh_pwauth: true
+    package_update: true
+    packages:
+      - qemu-guest-agent
+    runcmd:
+      - systemctl enable --now qemu-guest-agent
+  # Get template: kubectl get secret <template-name> -n <namespace> -o jsonpath='{.data.networkdata}' | base64 -d
+  networkData: |
+    version: 2
+    ethernets:
+      enp1s0:
+        dhcp4: true
+        routes:
+          - to: default
+            via: 10.161.96.1
+        nameservers:
+          addresses:
+            - 8.8.8.8
+            - 8.8.4.4

@@ -1,0 +1,7 @@
+apiVersion: v1
+name: harvester-k3s-cluster
+description: Cluster template for Harvester K3s
+version: 0.1.0
+annotations:
+  catalog.cattle.io/type: cluster-template
+  catalog.cattle.io/namespace: fleet-default

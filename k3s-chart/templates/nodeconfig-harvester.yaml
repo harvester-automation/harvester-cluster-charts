@@ -1,0 +1,42 @@
+{{- range $index, $nodepool := .Values.nodepools }}
+apiVersion: rke-machine-config.cattle.io/v1
+kind: HarvesterConfig
+metadata:
+  name: {{ $nodepool.name }}
+  namespace: fleet-default
+cpuCount: {{ $nodepool.cpuCount | quote }}
+memorySize: {{ $nodepool.memorySize | quote }}
+diskInfo: '{"disks":[{"imageName":"{{ $nodepool.imageName }}","bootOrder":1,"size":{{ $nodepool.diskSize }}}]}'
+diskSize: "0"
+networkInfo: '{"interfaces":[{"networkName":"{{ $nodepool.networkName }}","macAddress":""}]}'
+sshUser: {{ $nodepool.sshUser }}
+vmNamespace: {{ $nodepool.vmNamespace }}
+{{- if $nodepool.userData }}
+userData: {{ $nodepool.userData | b64enc }}
+{{- end }}
+{{- if $nodepool.networkData }}
+networkData: {{ $nodepool.networkData | b64enc }}
+{{- end }}
+---
+{{- end }}
+{{ $nodepool := .Values.nodepool }}
+{{- if $nodepool }}
+apiVersion: rke-machine-config.cattle.io/v1
+kind: HarvesterConfig
+metadata:
+  name: {{ $nodepool.name }}
+  namespace: fleet-default
+cpuCount: {{ $nodepool.cpuCount | quote }}
+memorySize: {{ $nodepool.memorySize | quote }}
+diskInfo: '{"disks":[{"imageName":"{{ $nodepool.imageName }}","bootOrder":1,"size":{{ $nodepool.diskSize }}}]}'
+diskSize: "0"
+networkInfo: '{"interfaces":[{"networkName":"{{ $nodepool.networkName }}","macAddress":""}]}'
+sshUser: {{ $nodepool.sshUser }}
+vmNamespace: {{ $nodepool.vmNamespace }}
+{{- if $nodepool.userData }}
+userData: {{ $nodepool.userData | b64enc }}
+{{- end }}
+{{- if $nodepool.networkData }}
+networkData: {{ $nodepool.networkData | b64enc }}
+{{- end }}
+{{- end }}

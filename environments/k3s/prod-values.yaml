@@ -1,0 +1,57 @@
+cluster:
+  name: k3s-prod
+  labels:
+    environment: prod
+  annotations: {}
+
+cloudCredentialSecretName: "cc-harvester-prod"
+
+cloudprovider: harvester
+
+kubernetesVersion: "v1.32.3+k3s1"
+
+localClusterAuthEndpoint:
+  enabled: false
+
+monitoring:
+  enabled: false
+
+nodepools:
+- name: k3s-prod-server
+  etcd: true
+  controlplane: true
+  worker: false
+  quantity: 3
+  paused: false
+  displayName: "Prod Server HA"
+  labels: {}
+  taints: {}
+
+  diskSize: 80
+  diskBus: virtio
+  cpuCount: 4
+  memorySize: 8
+  networkName: default/vlan-300
+  imageName: default/ubuntu-22-04
+  vmNamespace: default
+  sshUser: ubuntu
+
+- name: k3s-prod-agent
+  etcd: false
+  controlplane: false
+  worker: true
+  quantity: 3
+  paused: false
+  displayName: "Prod Agent"
+  labels:
+    node-role: worker
+  taints: {}
+
+  diskSize: 100
+  diskBus: virtio
+  cpuCount: 4
+  memorySize: 16
+  networkName: default/vlan-300
+  imageName: default/ubuntu-22-04
+  vmNamespace: default
+  sshUser: ubuntu

@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Helm
+*.tgz
+
+# Secrets
+*-secret*.yaml
+*-secret*.yml
+secrets/
+.secrets/
+environments/**/*-secret*.yaml
+environments/**/*-secret*.yml
+
+# Kubeconfig
+rancher-kubeconfig.yaml
+*-kubeconfig.yaml

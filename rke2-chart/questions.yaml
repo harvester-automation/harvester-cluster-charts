@@ -1,0 +1,156 @@
+questions:
+- variable: cluster.name
+  default: rke2-cluster
+  description: "Specify the name of the cluster"
+  label: "Cluster Name"
+  required: true
+  type: string
+  group: "General"
+- variable: cloudCredentialSecretName
+  default:
+  description: "CloudCredentialName for provisioning cluster"
+  label: "CloudCredential Name"
+  type: cloudcredential
+  group: "General"
+- variable: kubernetesVersion
+  default: v1.32.3+rke2r1
+  description: "Specify Kubernetes version"
+  label: "Kubernetes Version"
+  type: enum
+  required: true
+  options:
+  - v1.32.3+rke2r1
+  - v1.31.7+rke2r1
+  - v1.30.11+rke2r1
+  - v1.29.9+rke2r1
+  - v1.28.14+rke2r1
+  group: "General"
+- variable: localClusterAuthEndpoint.enabled
+  default: false
+  label: "Local Auth endpoint"
+  description: "Enable local auth access endpoint"
+  type: boolean
+  group: "Auth Access Endpoint"
+  show_subquestion_if: true
+  subquestions:
+  - variable: localClusterAuthEndpoint.fqdn
+    default: ""
+    description: "Local auth access endpoint FQDN"
+    label: "Auth Endpoint FQDN"
+    type: hostname
+    group: "Auth Access Endpoint"
+  - variable: localClusterAuthEndpoint.caCerts
+    default:
+    label: "Auth Endpoint Cacerts"
+    description: "Local auth access endpoint CACerts"
+    type: multiline
+    group: "Auth Access Endpoint"
+- variable: monitoring.enabled
+  default: false
+  label: "Enable monitoring"
+  description: "Enable monitoring"
+  type: boolean
+  group: "Monitoring"
+  show_subquestion_if: true
+  subquestions:
+  - variable: monitoring.version
+    default:
+    label: "Monitoring Version"
+    description: "Choose chart version of monitoring. If empty latest version will be installed"
+    type: string
+    group: "Monitoring"
+  - variable: monitoring.values
+    default:
+    label: "Monitoring Values"
+    description: "Custom monitoring chart values"
+    type: multiline
+    group: "Monitoring"
+- variable: nodepools.0.name
+  default:
+  description: "Specify nodepool name"
+  type: string
+  label: "Nodepool name"
+  required: true
+  group: "Nodepools"
+- variable: nodepools.0.quantity
+  default: 1
+  description: "Specify node count"
+  type: int
+  required: true
+  label: "Node count"
+  group: "Nodepools"
+- variable: nodepools.0.etcd
+  default: true
+  label: etcd
+  type: boolean
+  group: "Nodepools"
+- variable: nodepools.0.worker
+  default: true
+  label: worker
+  type: boolean
+  group: "Nodepools"
+- variable: nodepools.0.controlplane
+  label: controlplane
+  default: true
+  type: boolean
+  group: "Nodepools"
+- variable: nodepools.0.diskSize
+  label: "Disk Size"
+  default: 40
+  type: string
+  description: "Size of virtual hard disk in GB"
+  group: "Nodepools"
+- variable: nodepools.0.diskBus
+  label: "Disk Bus Type"
+  default: virtio
+  type: string
+  description: "Harvester disk bus type"
+  group: "Nodepools"
+- variable: nodepools.0.cpuCount
+  label: "CPUs"
+  default: 2
+  type: string
+  description: "Number of CPUs for your VM"
+  group: "Nodepools"
+- variable: nodepools.0.memorySize
+  label: "Memory Size"
+  default: 4
+  type: string
+  description: "Memory for VM in GB"
+  group: "Nodepools"
+- variable: nodepools.0.networkName
+  label: "Network"
+  default: default/network-name-1
+  type: string
+  description: "Name of vlan network in Harvester"
+  group: "Nodepools"
+- variable: nodepools.0.imageName
+  label: "Name of Image"
+  default: default/image-rand
+  type: string
+  description: "Name of image in Harvester"
+  group: "Nodepools"
+- variable: nodepools.0.vmNamespace
+  label: "VM Namespace"
+  default: default
+  type: string
+  description: "Namespace to deploy the VM to"
+  group: "Nodepools"
+- variable: nodepools.0.sshUser
+  label: "SSH User"
+  default: ubuntu
+  type: string
+  description: "SSH username"
+  group: "Nodepools"
+- variable: nodepools.0.userData
+  label: "User Data"
+  default:
+  type: multiline
+  description: "User data content (cloud-init format). Get template content: kubectl get secret <template-name> -n <namespace> -o jsonpath='{.data.userdata}' | base64 -d"
+  group: "Nodepools"
+- variable: nodepools.0.networkData
+  label: "Network Data"
+  default:
+  type: multiline
+  description: "Network data content (netplan format). Get template content: kubectl get secret <template-name> -n <namespace> -o jsonpath='{.data.networkdata}' | base64 -d"
+  group: "Nodepools"

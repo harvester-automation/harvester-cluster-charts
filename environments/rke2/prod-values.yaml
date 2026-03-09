@@ -1,0 +1,57 @@
+cluster:
+  name: rke2-prod
+  labels:
+    environment: prod
+  annotations: {}
+
+cloudCredentialSecretName: "cc-harvester-prod"
+
+cloudprovider: harvester
+
+kubernetesVersion: "v1.32.3+rke2r1"
+
+localClusterAuthEndpoint:
+  enabled: false
+
+monitoring:
+  enabled: false
+
+nodepools:
+- name: rke2-prod-cp
+  etcd: true
+  controlplane: true
+  worker: false
+  quantity: 3
+  paused: false
+  displayName: "Prod Control Plane HA"
+  labels: {}
+  taints: {}
+
+  diskSize: 100
+  diskBus: virtio
+  cpuCount: 8
+  memorySize: 16
+  networkName: default/vlan-300
+  imageName: default/ubuntu-22-04
+  vmNamespace: default
+  sshUser: ubuntu
+
+- name: rke2-prod-worker
+  etcd: false
+  controlplane: false
+  worker: true
+  quantity: 3
+  paused: false
+  displayName: "Prod Worker"
+  labels:
+    node-role: worker
+  taints: {}
+
+  diskSize: 200
+  diskBus: virtio
+  cpuCount: 8
+  memorySize: 32
+  networkName: default/vlan-300
+  imageName: default/ubuntu-22-04
+  vmNamespace: default
+  sshUser: ubuntu

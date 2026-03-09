@@ -1,0 +1,34 @@
+cluster:
+  name: k3s-cluster
+  labels: {}
+  annotations: {}
+
+cloudCredentialSecretName: ""
+cloudprovider: "harvester"
+# K3s version format: v1.x.x+k3s1 (RKE2는 +rke2r1)
+kubernetesVersion: "v1.32.3+k3s1"
+
+localClusterAuthEndpoint:
+  enabled: false
+
+monitoring:
+  enabled: false
+nodepools:
+- etcd: true
+  controlplane: true
+  worker: true
+  labels: {}
+  taints: {}
+  quantity: 1
+  paused: false
+  displayName: "Pool 1"
+  name: k3s-nodepool-1
+  diskSize: 40
+  diskBus: virtio
+  cpuCount: 2
+  memorySize: 4
+  networkName: default/network-name-1
+  imageName: default/image-rand
+  vmNamespace: default
+  sshUser: ubuntu
+  # userData and networkData can be added for cloud-init configuration
