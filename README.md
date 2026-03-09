@@ -1,8 +1,9 @@
 # harvester-cluster-charts
 
 Harvester 위에 **RKE2 / K3s** 게스트 클러스터를 자동으로 프로비저닝하는 Rancher Cluster Template Helm 차트입니다.
-
 공식 [cluster-template-examples](https://github.com/rancher/cluster-template-examples) 구조를 기반으로 Harvester 환경에 맞게 작성하였습니다.
+
+<br>
 
 ## 프로젝트 구조
 
@@ -21,6 +22,8 @@ harvester-cluster-charts/
         └── prod-values.yaml
 ```
 
+<br>
+
 ## 빠른 시작
 
 ### 사전 준비
@@ -37,8 +40,6 @@ harvester-cluster-charts/
    ```bash
    vi environments/rke2/dev-values.yaml
    ```
-   
-   필수 수정 항목:
    ```yaml
    cloudCredentialSecretName: "cattle-global-data:cc-58rvh"  # Secret 이름 확인
    cluster:
@@ -53,22 +54,29 @@ harvester-cluster-charts/
 
 ### 배포
 
+RKE2 dev 환경
+
 ```bash
-# RKE2 dev 환경
 helm install --namespace fleet-default \
   --create-namespace \
   --kubeconfig rancher-kubeconfig.yaml \
   --values environments/rke2/dev-values.yaml \
   rke2-dev rke2-chart/
+```
 
-# K3s dev 환경
+K3s dev 환경
+
+```bash
 helm install --namespace fleet-default \
   --create-namespace \
   --kubeconfig rancher-kubeconfig.yaml \
   --values environments/k3s/dev-values.yaml \
   k3s-dev k3s-chart/
+```
 
-# 상태 확인
+상태 확인
+
+```bash
 kubectl --kubeconfig rancher-kubeconfig.yaml \
   get cluster rke2-dev -n fleet-default -w
 ```
